@@ -1,0 +1,9 @@
+# Only the sources the Dockerfile needs
+*
+!backend
+!frontend
+**/.env
+**/.DS_Store
+frontend/node_modules
+frontend/dist
+backend/internal/web/public/assets

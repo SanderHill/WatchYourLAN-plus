@@ -3,7 +3,8 @@ USR_NAME=aceberg
 
 build:
 	npm run build && \
-	rm ../backend/internal/web/public/assets/* && \
+	rm -rf ../backend/internal/web/public/assets && \
+	mkdir -p ../backend/internal/web/public && \
 	cp -r dist/assets ../backend/internal/web/public
 
 replace:
