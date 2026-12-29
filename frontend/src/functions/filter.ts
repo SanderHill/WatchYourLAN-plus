@@ -2,7 +2,7 @@ import { createSignal } from "solid-js";
 import { bkpHosts, Host, setAllHosts } from "./exports";
 import { isPrivateMac } from "./mac";
 
-// Onafhankelijke filters; "" betekent: alles tonen.
+// Independent filters; "" means: show everything.
 export type Filters = { Iface: string; Known: string; Now: string; Mac: string };
 const KEY = "filters";
 const empty: Filters = { Iface: "", Known: "", Now: "", Mac: "" };
@@ -41,7 +41,7 @@ export function resetFilters() {
   applyFilters();
 }
 
-// Oude aanroepen blijven werken
+// Keep existing callers working
 export function filterAtStart() {
   applyFilters();
 }

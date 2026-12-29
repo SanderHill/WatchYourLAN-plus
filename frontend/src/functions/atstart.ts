@@ -6,7 +6,7 @@ import { sortAtStart } from "./sort";
 
 export function runAtStart() {
   getHosts();
-  // filters blijven bewaard tussen bezoeken
+  // filters are kept between visits
 
   setInterval(() => {
     getHosts();
