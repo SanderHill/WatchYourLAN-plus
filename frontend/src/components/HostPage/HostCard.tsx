@@ -1,4 +1,6 @@
 import { apiDelHost, apiEditHost, apiWOL } from "../../functions/api";
+import { hwName } from "../../functions/mac";
+import PrivateMac from "../PrivateMac";
 
 import { debounce } from "@solid-primitives/scheduled"; 
 
@@ -69,11 +71,11 @@ function HostCard(_props: any) {
           </tr>
           <tr>
             <td>MAC</td>
-            <td>{_props.host.Mac}</td>
+            <td>{_props.host.Mac}<PrivateMac mac={_props.host.Mac}></PrivateMac></td>
           </tr>
           <tr>
             <td>Hardware</td>
-            <td>{_props.host.Hw}</td>
+            <td title={_props.host.Hw}>{hwName(_props.host)}</td>
           </tr>
           <tr>
             <td>Date</td>

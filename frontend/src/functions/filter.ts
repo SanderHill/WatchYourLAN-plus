@@ -1,15 +1,16 @@
 import { createSignal } from "solid-js";
 import { bkpHosts, Host, setAllHosts } from "./exports";
+import { isPrivateMac } from "./mac";
 
-// Drie onafhankelijke filters; "" betekent: alles tonen.
-export type Filters = { Iface: string; Known: string; Now: string };
+// Onafhankelijke filters; "" betekent: alles tonen.
+export type Filters = { Iface: string; Known: string; Now: string; Mac: string };
 const KEY = "filters";
-const empty: Filters = { Iface: "", Known: "", Now: "" };
+const empty: Filters = { Iface: "", Known: "", Now: "", Mac: "" };
 
 function load(): Filters {
   try {
     const f = JSON.parse(localStorage.getItem(KEY) || "{}");
-    return { Iface: f.Iface ?? "", Known: f.Known ?? "", Now: f.Now ?? "" };
+    return { Iface: f.Iface ?? "", Known: f.Known ?? "", Now: f.Now ?? "", Mac: f.Mac ?? "" };
   } catch {
     return { ...empty };
   }
@@ -23,6 +24,7 @@ export function applyFilters() {
   if (f.Iface !== "") hosts = hosts.filter((h) => h.Iface == f.Iface);
   if (f.Known !== "") hosts = hosts.filter((h) => String(h.Known) == f.Known);
   if (f.Now !== "") hosts = hosts.filter((h) => String(h.Now) == f.Now);
+  if (f.Mac !== "") hosts = hosts.filter((h) => isPrivateMac(h.Mac) == (f.Mac == "private"));
   setAllHosts(hosts);
 }
 

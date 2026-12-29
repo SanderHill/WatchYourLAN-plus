@@ -1,6 +1,8 @@
 import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
 import { apiEditHost } from "../../functions/api";
+import { hwName } from "../../functions/mac";
+import PrivateMac from "../PrivateMac";
 
 import { debounce } from "@solid-primitives/scheduled"; 
 
@@ -8,6 +10,8 @@ function TableRow(_props: any) {
 
   const [name, setName] = createSignal(_props.host.Name);
   
+  const hw = hwName(_props.host);
+
   let now = <i class="bi bi-circle-fill" style="color:var(--bs-gray-500);"></i>;
   if (_props.host.Now == 1) {
     now = <i class="bi bi-check-circle-fill" style="color:var(--bs-success);"></i>;
@@ -53,8 +57,8 @@ function TableRow(_props: any) {
       </td>
       <td>{_props.host.Iface}</td>
       <td><a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a></td>
-      <td>{_props.host.Mac}</td>
-      <td title={_props.host.Hw}>{_props.host.Hw.slice(0,12)+".."}</td>
+      <td>{_props.host.Mac}<PrivateMac mac={_props.host.Mac}></PrivateMac></td>
+      <td title={_props.host.Hw}>{hw.length > 12 ? hw.slice(0,12)+".." : hw}</td>
       <td>{_props.host.Date}</td>
       <td>
         <div class="form-check form-switch">

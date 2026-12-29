@@ -36,6 +36,13 @@ function Filter() {
           <option value="1">Online</option>
           <option value="0">Offline</option>
         </select>
+        <span class="input-group-text">MAC</span>
+        <select class="form-select filter-select" title="Filter by private/regular MAC" value={filters().Mac}
+          onChange={(e) => change("Mac", e.currentTarget.value)}>
+          <option value="">All</option>
+          <option value="private">Private</option>
+          <option value="regular">Regular</option>
+        </select>
         <button onClick={reset} class="btn btn-outline-primary" title="Show all hosts">Reset</button>
       </div>
     </div>

@@ -26,12 +26,12 @@ function CardHead() {
 
   return (
     <div class="row">
-      <div class="col-lg-auto mt-1 mb-1">
+      <div class="col-xl-auto mt-1 mb-1">
         <div class="d-flex justify-left">
         <Filter></Filter>
         </div>
       </div>
-      <div class="col-lg mt-1 mb-1">
+      <div class="col-xl mt-1 mb-1">
         <div class="d-flex justify-content-between">
         <Search></Search>
         <Show

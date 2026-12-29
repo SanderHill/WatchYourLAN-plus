@@ -1,5 +1,6 @@
 import { allHosts, Host, setAllHosts } from "./exports";
 import { applyFilters } from "./filter";
+import { hwName } from "./mac";
 
 export function searchFunc(s: string) {
  
@@ -24,7 +25,7 @@ export function searchFunc(s: string) {
 function searchItem(item:Host, sl:string) {
 
     const name = item.Name.toLowerCase();
-    const hw = item.Hw.toLowerCase();
+    const hw = hwName(item).toLowerCase();
     const mac = item.Mac.toLowerCase();
 
     if ((name.includes(sl)) || (item.Iface.includes(sl)) || (item.IP.includes(sl)) || (mac.includes(sl)) || (hw.includes(sl)) || (item.Date.includes(sl))) {
