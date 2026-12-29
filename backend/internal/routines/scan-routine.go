@@ -1,6 +1,7 @@
 package routines
 
 import (
+	"strings"
 	"time"
 
 	"github.com/aceberg/WatchYourLAN/internal/arp"
@@ -59,6 +60,7 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 
 			aHost.Iface = fHost.Iface
 			aHost.IP = fHost.IP
+			aHost.Hw = vendor(aHost.Hw, fHost.Hw)
 			if aHost.Date == "" { // Added by hand, never seen before
 				aHost.First = fHost.Date
 			}
@@ -93,4 +95,12 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 
 		gdb.Update("now", fHost)
 	}
+}
+
+// vendor - fill in a vendor that was unknown before, keep a name that is already there
+func vendor(old, found string) string {
+	if old == "" || strings.HasPrefix(old, "(Unknown") {
+		return found
+	}
+	return old
 }

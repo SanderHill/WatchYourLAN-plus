@@ -20,6 +20,7 @@ Lightweight network IP scanner with web GUI. This is a fork of [WatchYourLAN](ht
 - New hosts are marked and stay on top, the rest is sorted by IP. First seen and last seen are shown
 - Static IP addresses from your router are shown, with a warning when a host uses another address ([docs](https://github.com/SanderHill/WatchYourLAN-plus/blob/main/docs/STATIC_IP.md))
 - Select all hosts in the current view and mark them as known or unknown, or delete them
+- Every image has the current vendor list of the IEEE. Hosts with an unknown vendor get their name at the next scan
 - Private (random) MAC addresses, as used by phones and tablets, are labelled and can be filtered
 - The History page also works when opened directly or refreshed
 - Browsers load the new version right after an update
