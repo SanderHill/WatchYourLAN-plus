@@ -1,11 +1,11 @@
 import { apiGetAllHosts } from "./api";
 import { allHosts, setAllHosts, setBkpHosts, setIfaces } from "./exports";
-import { filterAtStart, filterFunc } from "./filter";
+import { filterAtStart } from "./filter";
 import { sortAtStart } from "./sort";
 
 export function runAtStart() {
   getHosts();
-  filterFunc("ID", 0); // reset filter
+  // filters blijven bewaard tussen bezoeken
 
   setInterval(() => {
     getHosts();

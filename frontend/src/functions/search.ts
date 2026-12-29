@@ -1,4 +1,5 @@
-import { allHosts, bkpHosts, Host, setAllHosts } from "./exports";
+import { allHosts, Host, setAllHosts } from "./exports";
+import { applyFilters } from "./filter";
 
 export function searchFunc(s: string) {
  
@@ -16,7 +17,7 @@ export function searchFunc(s: string) {
 
     setAllHosts(newArray);
   } else {
-    setAllHosts(bkpHosts());
+    applyFilters();
   }    
 }
 

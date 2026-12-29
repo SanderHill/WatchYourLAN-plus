@@ -1,39 +1,53 @@
-import { allHosts, bkpHosts, Host, setAllHosts } from "./exports";
+import { createSignal } from "solid-js";
+import { bkpHosts, Host, setAllHosts } from "./exports";
 
-let oldFilter = 'ID';
+// Drie onafhankelijke filters; "" betekent: alles tonen.
+export type Filters = { Iface: string; Known: string; Now: string };
+const KEY = "filters";
+const empty: Filters = { Iface: "", Known: "", Now: "" };
 
+function load(): Filters {
+  try {
+    const f = JSON.parse(localStorage.getItem(KEY) || "{}");
+    return { Iface: f.Iface ?? "", Known: f.Known ?? "", Now: f.Now ?? "" };
+  } catch {
+    return { ...empty };
+  }
+}
+
+export const [filters, setFilters] = createSignal<Filters>(load());
+
+export function applyFilters() {
+  const f = filters();
+  let hosts: Host[] = bkpHosts();
+  if (f.Iface !== "") hosts = hosts.filter((h) => h.Iface == f.Iface);
+  if (f.Known !== "") hosts = hosts.filter((h) => String(h.Known) == f.Known);
+  if (f.Now !== "") hosts = hosts.filter((h) => String(h.Now) == f.Now);
+  setAllHosts(hosts);
+}
+
+export function setFilter(field: keyof Filters, value: string) {
+  const f = { ...filters(), [field]: value };
+  setFilters(f);
+  localStorage.setItem(KEY, JSON.stringify(f));
+  applyFilters();
+}
+
+export function resetFilters() {
+  setFilters({ ...empty });
+  localStorage.setItem(KEY, JSON.stringify(empty));
+  applyFilters();
+}
+
+// Oude aanroepen blijven werken
 export function filterAtStart() {
-  const field = localStorage.getItem("filterField") as keyof Host;
-  const value = localStorage.getItem("filterValue");
-
-  filterFunc(field, value);
+  applyFilters();
 }
 
 export function filterFunc(field: keyof Host, value: any) {
-
-  let addrsArray = allHosts;
-  
-  if (oldFilter == field) {
-    addrsArray = bkpHosts();
+  if (field == "Iface" || field == "Known" || field == "Now") {
+    setFilter(field, value === null || value === undefined ? "" : String(value));
+  } else {
+    resetFilters();
   }
-  oldFilter = field;
-
-  localStorage.setItem("filterField", field);
-  localStorage.setItem("filterValue", value);
-
-  switch (field) {
-    case 'Iface':
-      addrsArray = addrsArray.filter((item) => item.Iface == value);
-      break;
-    case 'Known':
-      addrsArray = addrsArray.filter((item) => item.Known == value);
-      break;
-    case 'Now':
-      addrsArray = addrsArray.filter((item) => item.Now == value);
-      break;
-    default:
-      addrsArray = bkpHosts();
-  }
-
-  setAllHosts(addrsArray);
 }

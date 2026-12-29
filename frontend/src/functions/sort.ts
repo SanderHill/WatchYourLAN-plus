@@ -1,4 +1,5 @@
-import { bkpHosts, Host, setAllHosts } from "./exports";
+import { bkpHosts, Host, setBkpHosts } from "./exports";
+import { applyFilters } from "./filter";
 
 let down = false;
 let oldField = '';
@@ -31,7 +32,8 @@ export function sortByAnyField(field: keyof Host) {
     someArray.sort((a, b) => byField(a, b, field, down));
   }
   
-  setAllHosts(someArray);
+  setBkpHosts([...someArray]);
+  applyFilters();
 }
 
 function byField(a:Host, b:Host, fieldName: keyof Host, down:boolean){
