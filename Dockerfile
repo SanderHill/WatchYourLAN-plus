@@ -2,15 +2,13 @@ FROM --platform=$BUILDPLATFORM tonistiigi/xx AS xx
 
 FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend
 
-RUN apk add --no-cache make
-
 WORKDIR /src/frontend
 
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 
 COPY frontend/ .
-RUN make all
+RUN npm run build
 
 
 FROM --platform=$BUILDPLATFORM golang:alpine AS builder
@@ -23,7 +21,7 @@ COPY backend/go.mod backend/go.sum ./
 RUN go mod download
 
 COPY backend/ .
-COPY --from=frontend /src/backend/internal/web/public/assets ./internal/web/public/assets
+COPY --from=frontend /src/frontend/dist/ ./internal/web/public/
 
 ARG TARGETPLATFORM
 RUN CGO_ENABLED=0 xx-go build -ldflags='-w -s' -o /WatchYourLAN ./cmd/WatchYourLAN

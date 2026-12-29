@@ -18,7 +18,7 @@ jobs:
           node-version: 24
       - name: Build frontend
         working-directory: frontend
-        run: npm ci && make all
+        run: npm ci && make build
 
       - uses: actions/setup-go@v4
         with:

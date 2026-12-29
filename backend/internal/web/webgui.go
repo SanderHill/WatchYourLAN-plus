@@ -2,7 +2,6 @@ package web
 
 import (
 	"embed"
-	"html/template"
 	"log/slog"
 	"net/http"
 
@@ -12,11 +11,6 @@ import (
 	"github.com/aceberg/WatchYourLAN/internal/prometheus"
 	"github.com/gin-gonic/gin"
 )
-
-// templFS - html templates
-//
-//go:embed templates/*
-var templFS embed.FS
 
 // pubFS - public folder
 //
@@ -47,9 +41,6 @@ func Gui() {
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()
 	router.Use(gin.Recovery())
-
-	templ := template.Must(template.New("").ParseFS(templFS, "templates/*"))
-	router.SetHTMLTemplate(templ) // templates
 
 	router.StaticFS("/fs/", http.FS(pubFS)) // public
 

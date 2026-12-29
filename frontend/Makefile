@@ -1,15 +1,8 @@
-PKG_NAME=WatchYourLAN
-USR_NAME=aceberg
+PUBLIC=../backend/internal/web/public
 
 build:
 	npm run build && \
-	rm -rf ../backend/internal/web/public/assets && \
-	mkdir -p ../backend/internal/web/public && \
-	cp -r dist/assets ../backend/internal/web/public
+	rm -rf $(PUBLIC)/assets $(PUBLIC)/index.html && \
+	cp -r dist/assets dist/index.html $(PUBLIC)/
 
-replace:
-	cd ../backend/internal/web/public/assets/ && \
-	cat index.js | sed 's/assets/fs\/public\/assets/g;s/http:\/\/0.0.0.0:8840//' > tmp && \
-	mv tmp index.js
-
-all: build replace
+all: build
