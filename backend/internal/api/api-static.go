@@ -16,7 +16,7 @@ const maxStaticSize = 1 << 20
 
 // getStatic godoc
 // @Summary      Get static IP assignments
-// @Description  Retrieve the static IP assignments received from the router
+// @Description  Retrieve the static IP assignments received from the router, and its own address
 // @Tags         static
 // @Produce      json
 // @Success      200  {array}   static.Entry
@@ -24,7 +24,7 @@ const maxStaticSize = 1 << 20
 func getStatic(c *gin.Context) {
 	entries, err := static.Load(conf.AppConfig.DirPath)
 	check.IfError(err)
-	c.IndentedJSON(http.StatusOK, entries)
+	c.IndentedJSON(http.StatusOK, static.WithGateway(entries))
 }
 
 // saveStatic godoc

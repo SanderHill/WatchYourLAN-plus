@@ -8,6 +8,8 @@ dhcp-host=00:00:5e:00:53:01,192.168.1.10,desktop
 
 Lines without a MAC or an IPv4 address are ignored. A MAC with wildcards is ignored too.
 
+The router itself does not have to be in the list: as soon as there is a list, the default gateway of the machine that runs WatchYourLAN-plus counts as static too.
+
 ## Send the list
 
 ```sh

@@ -438,7 +438,7 @@ const docTemplate = `{
         },
         "/static": {
             "get": {
-                "description": "Retrieve the static IP assignments received from the router",
+                "description": "Retrieve the static IP assignments received from the router, and its own address",
                 "produces": [
                     "application/json"
                 ],
