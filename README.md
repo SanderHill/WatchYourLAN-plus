@@ -16,6 +16,7 @@ Lightweight network IP scanner with web GUI. This is a fork of [WatchYourLAN](ht
 ## What is different from the original
 
 - Filters for interface, status, connection and MAC type can be combined. They are remembered between visits and stay active while sorting and searching
+- New interface, dark and light, with filters in a side bar. It works on a phone and without internet access
 - New hosts are marked and stay on top, the rest is sorted by IP. First seen and last seen are shown
 - Static IP addresses from your router are shown, with a warning when a host uses another address ([docs](https://github.com/SanderHill/WatchYourLAN-plus/blob/main/docs/STATIC_IP.md))
 - Select all hosts in the current view and mark them as known or unknown, or delete them
@@ -101,9 +102,7 @@ Configuration can be done through config file, GUI or environment variables. Var
 | TZ | Set your timezone for correct time | |
 | HOST | Listen address | 0.0.0.0 |
 | PORT   | Port for web GUI | 8840 |
-| THEME | Any theme name from https://bootswatch.com in lowcase or [additional](https://github.com/aceberg/aceberg-bootswatch-fork) | sand |
 | COLOR | Background color: light or dark | dark |
-| NODEPATH | Path to local node modules |  |
 | SHOUTRRR_URL | WatchYourLAN uses [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to send notifications. It is already integrated, just needs a correct URL. Examples for Discord, Email, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram, Generic Webhook and etc are [here](https://shoutrrr.nickfedor.com/) | |
 
 ### Scan settings
@@ -159,12 +158,10 @@ influx_org: ""
 influx_skip_tls: false
 influx_token: ""
 log_level: info
-nodepath: ""
 pg_connect: ""
 port: "8840"
 prometheus_enable: false
 shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?title=Unknown host detected&DisableTLS=yes"
-theme: sand
 timeout: 60
 trim_hist: 48
 use_db: sqlite
@@ -180,32 +177,12 @@ use_db: sqlite
 | Key  | Description | Default | 
 | --------  | ----------- | ------- | 
 | -d | Path to config dir | /data/WatchYourLAN | 
-| -n | Path to node modules (see below) | |
 
 </details> 
 
 ## Local network only
-<details>
-  <summary>Expand</summary>
 
-By default, this app pulls themes, icons and fonts from the internet. But, in some cases, it may be useful to have an independent from global network setup. aceberg provides a separate [image](https://github.com/aceberg/my-dockerfiles/tree/main/node-bootstrap) with all necessary modules and fonts.
-Run with Docker:
-```sh
-docker run --name node-bootstrap          \
-    -p 8850:8850                          \
-    aceberg/node-bootstrap
-```
-```sh
-docker run --name wyl \
-	-e "IFACES=$YOURIFACE" \
-	-e "TZ=$YOURTIMEZONE" \
-	--network="host" \
-	-v $DOCKERDATAPATH/wyl:/data/WatchYourLAN \
-    sandervdh76/watchyourlan-plus -n "http://$YOUR_IP:8850"
-```
-Or use [docker-compose](https://github.com/SanderHill/WatchYourLAN-plus/blob/main/docker-compose.yml)
-
-</details> 
+The interface does not load anything from the internet, everything it needs is in the image. The `node-bootstrap` container of the original is not needed. The `THEME` and `NODEPATH` settings and the `-n` option are accepted but no longer used.
 
 ## API & Integrations
 
@@ -222,8 +199,6 @@ Or use [docker-compose](https://github.com/SanderHill/WatchYourLAN-plus/blob/mai
 - [aceberg](https://github.com/aceberg), who created [WatchYourLAN](https://github.com/aceberg/WatchYourLAN). If you like the app, consider a [donation to aceberg](https://github.com/aceberg#donate)
 - All go packages listed in [dependencies](https://github.com/SanderHill/WatchYourLAN-plus/network/dependencies)
 - Favicon and logo: [Access point icons created by Freepik - Flaticon](https://www.flaticon.com/free-icons/access-point)
-- [Bootstrap](https://getbootstrap.com/)
-- Themes: [Free themes for Bootstrap](https://bootswatch.com)
 
 ## License
 

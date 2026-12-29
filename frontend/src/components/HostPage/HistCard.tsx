@@ -17,19 +17,13 @@ function HistCard(_props: any) {
   };
 
   return (
-    <div class="card border-primary">
-      <div class="card-header">
-        <div class="input-group" style="width: fit-content;">
-          <span class="input-group-text">Host History for</span>
-          <input
-            type="date"
-            class="form-control"
-            value={today()}
-            onInput={(e) => handleDate(e.currentTarget.value)}
-          />
-        </div>
-      </div>
-      <div class="card-body">
+    <div class="card">
+      <h2 class="inline">
+        <label for="hist-date">Host history for</label>
+        <input id="hist-date" type="date" class="field" style="width: auto;" value={today()}
+          onInput={(e) => handleDate(e.currentTarget.value)}></input>
+      </h2>
+      <div class="boxes">
       {_props.mac !== "" && today() !== ""
       ? <MacHistory mac={_props.mac} date={today()}></MacHistory>
       : <>Loading...</>

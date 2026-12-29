@@ -27,20 +27,26 @@ export function setSearch(s: string) {
   applyFilters();
 }
 
+function matches(h: Host, f: Filters) {
+  const state = staticState(h);
+  return (f.Iface === "" || h.Iface === f.Iface)
+    && (f.Known === "" || String(h.Known) === f.Known)
+    && (f.Now === "" || String(h.Now) === f.Now)
+    && (f.Mac === "" || isPrivateMac(h.Mac) === (f.Mac === "private"))
+    && (f.Static === "" || (f.Static === "other" ? state === "other" : (state !== "") === (f.Static === "yes")));
+}
+
+// How many hosts a filter would show, together with the other filters
+export function countWith(field: keyof Filters, value: string) {
+  const f = { ...filters(), [field]: value };
+  return bkpHosts().filter((h) => matches(h, f)).length;
+}
+
 export function applyFilters() {
   const f = filters();
-  let hosts: Host[] = bkpHosts();
-  if (f.Iface !== "") hosts = hosts.filter((h) => h.Iface == f.Iface);
-  if (f.Known !== "") hosts = hosts.filter((h) => String(h.Known) == f.Known);
-  if (f.Now !== "") hosts = hosts.filter((h) => String(h.Now) == f.Now);
-  if (f.Mac !== "") hosts = hosts.filter((h) => isPrivateMac(h.Mac) == (f.Mac == "private"));
-  if (f.Static === "yes") hosts = hosts.filter((h) => staticState(h) !== "");
-  if (f.Static === "no") hosts = hosts.filter((h) => staticState(h) === "");
-  if (f.Static === "other") hosts = hosts.filter((h) => staticState(h) === "other");
   const s = searchText();
-  if (s !== "") hosts = hosts.filter((h) =>
-    [shownName(h), h.Iface, h.IP, h.Mac, hwName(h), h.First, h.Date].some((v) => v.toLowerCase().includes(s)));
-  setAllHosts(hosts);
+  setAllHosts(bkpHosts().filter((h) => matches(h, f) && (s === "" ||
+    [shownName(h), h.Iface, h.IP, h.Mac, hwName(h), h.First, h.Date].some((v) => v.toLowerCase().includes(s)))));
 }
 
 export function setFilter(field: keyof Filters, value: string) {

@@ -1,10 +1,26 @@
-import { For } from "solid-js";
-import { ifaces, setHistUpdOnFilter } from "../functions/exports";
-import { filters, setFilter, resetFilters, Filters } from "../functions/filter";
+import { createSignal, For, Show } from "solid-js";
+import { bkpHosts, ifaces, setHistUpdOnFilter } from "../functions/exports";
+import { countWith, filters, setFilter, resetFilters, Filters } from "../functions/filter";
+
+type Option = [label: string, value: string];
+type Group = [title: string, field: keyof Filters, options: Option[]];
 
 function Filter() {
-  const change = (field: keyof Filters, value: string) => {
-    setFilter(field, value);
+
+  const [open, setOpen] = createSignal(false);
+
+  const groups = (): Group[] => [
+    ["Status", "Known", [["New", "0"], ["Known", "1"]]],
+    ["Connection", "Now", [["Online", "1"], ["Offline", "0"]]],
+    ["Address", "Static", [["Static", "yes"], ["Not static", "no"], ["Wrong IP", "other"]]],
+    ["MAC", "Mac", [["Private", "private"], ["Regular", "regular"]]],
+    ["Interface", "Iface", ifaces().map((i): Option => [i || "None", i])],
+  ];
+  const active = () => Object.values(filters()).filter((v) => v !== "").length;
+
+  // A second click on the same filter turns it off
+  const toggle = (field: keyof Filters, value: string) => {
+    setFilter(field, filters()[field] === value ? "" : value);
     setHistUpdOnFilter(true);
   };
 
@@ -14,46 +30,29 @@ function Filter() {
   };
 
   return (
-    <div class="row">
-      <div class="col input-group">
-        <span class="input-group-text">Interface</span>
-        <select class="form-select filter-select" title="Filter by interface" value={filters().Iface}
-          onChange={(e) => change("Iface", e.currentTarget.value)}>
-          <option value="">All</option>
-          <For each={ifaces()}>{(iface) => <option value={iface}>{iface}</option>}</For>
-        </select>
-        <span class="input-group-text">Status</span>
-        <select class="form-select filter-select" title="Filter by known/unknown" value={filters().Known}
-          onChange={(e) => change("Known", e.currentTarget.value)}>
-          <option value="">All</option>
-          <option value="1">Known</option>
-          <option value="0">Unknown</option>
-        </select>
-        <span class="input-group-text">Connection</span>
-        <select class="form-select filter-select" title="Filter by online/offline" value={filters().Now}
-          onChange={(e) => change("Now", e.currentTarget.value)}>
-          <option value="">All</option>
-          <option value="1">Online</option>
-          <option value="0">Offline</option>
-        </select>
-        <span class="input-group-text">MAC</span>
-        <select class="form-select filter-select" title="Filter by private/regular MAC" value={filters().Mac}
-          onChange={(e) => change("Mac", e.currentTarget.value)}>
-          <option value="">All</option>
-          <option value="private">Private</option>
-          <option value="regular">Regular</option>
-        </select>
-        <span class="input-group-text">Static IP</span>
-        <select class="form-select filter-select" title="Filter by static IP address" value={filters().Static}
-          onChange={(e) => change("Static", e.currentTarget.value)}>
-          <option value="">All</option>
-          <option value="yes">Yes</option>
-          <option value="no">No</option>
-          <option value="other">Other IP</option>
-        </select>
-        <button onClick={reset} class="btn btn-outline-primary" title="Show all hosts">Reset</button>
-      </div>
+    <>
+    <button type="button" class="btn filter-toggle" aria-expanded={open()} onClick={() => setOpen(!open())}>
+      Filters{active() > 0 ? " (" + active() + ")" : ""}
+    </button>
+    <div class={"filters" + (open() ? " open" : "")}>
+      <h2>Show</h2>
+      <button type="button" aria-pressed={active() === 0} onClick={reset}>
+        <span>All hosts</span><span>{bkpHosts().length}</span>
+      </button>
+      <For each={groups()}>{([title, field, options]) =>
+        <>
+        <h2>{title}</h2>
+        <For each={options}>{([label, value]) =>
+          <Show when={value !== ""}>
+            <button type="button" aria-pressed={filters()[field] === value} onClick={() => toggle(field, value)}>
+              <span>{label}</span><span>{countWith(field, value)}</span>
+            </button>
+          </Show>
+        }</For>
+        </>
+      }</For>
     </div>
+    </>
   )
 }
 

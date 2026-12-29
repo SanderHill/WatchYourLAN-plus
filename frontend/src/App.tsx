@@ -4,7 +4,7 @@ import './App.css';
 import { runAtStart } from './functions/atstart';
 
 import Body from './pages/Body';
-import Header from './components/Header';
+import Layout from './components/Layout';
 
 function App() {
 
@@ -17,21 +17,12 @@ function App() {
   const HostPage = lazy(() => import("./pages/HostPage"));
 
   return (
-    <>
-    <Header></Header>
-    <div class="container-lg">
-      <div class="row">
-        <div class="col-md mt-4 mb-4">
-          <Router>
-            <Route path="/" component={Body}/>
-            <Route path="/config" component={Config}/>
-            <Route path="/history" component={History}/>
-            <Route path="/host/:id" component={HostPage}/>
-          </Router>
-        </div>
-      </div>
-    </div>
-    </>
+    <Router root={Layout}>
+      <Route path="/" component={Body}/>
+      <Route path="/config" component={Config}/>
+      <Route path="/history" component={History}/>
+      <Route path="/host/:id" component={HostPage}/>
+    </Router>
   )
 }
 

@@ -1,5 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
+import { selectedIDs, setSelectedIDs } from "../../functions/exports";
 import { apiEditHost } from "../../functions/api";
 import { hwName } from "../../functions/mac";
 import { staticOf } from "../../functions/static";
@@ -12,13 +12,6 @@ function TableRow(_props: any) {
 
   const [name, setName] = createSignal(_props.host.Name);
   
-  const hw = hwName(_props.host);
-
-  let now = <i class="bi bi-circle-fill" style="color:var(--bs-gray-500);"></i>;
-  if (_props.host.Now == 1) {
-    now = <i class="bi bi-check-circle-fill" style="color:var(--bs-success);"></i>;
-  };
-
   const [known, setKnown] = createSignal(_props.host.Known === 1);
 
   const debouncedApi = debounce(async (val: string) => {
@@ -46,47 +39,44 @@ function TableRow(_props: any) {
   };
 
   return (
-    <tr>
-      <td class="opacity-50">{_props.index}.</td>
-      <td>
+    <li class={"host " + (_props.host.Now === 1 ? "online" : "offline") + (_props.editing ? " editing" : "")}>
+      <Show when={_props.editing}>
+        <input type="checkbox" class="check" aria-label="Select host"
+          checked={selectedIDs().includes(_props.host.ID)}
+          onChange={e => handleCheck(e.currentTarget.checked)}></input>
+      </Show>
+      <div>
         <Show
-          when={editNames()}
-          fallback={<>{name() || staticOf(_props.host)?.Name}<Show when={!known()}>{" "}<span class="badge text-bg-primary" title="Not marked as known yet">new</span></Show></>}
+          when={_props.editing}
+          fallback={<>
+            <a class="name" href={"/host/" + _props.host.ID}>{name() || staticOf(_props.host)?.Name || "No name"}</a>
+            <Show when={!known()}>{" "}<span class="badge new" title="Not marked as known yet">new</span></Show>
+          </>}
         >
-          <input type="text" class="form-control" value={name()} placeholder={staticOf(_props.host)?.Name}
+          <input type="text" class="field" aria-label="Name" value={name()} placeholder={staticOf(_props.host)?.Name}
             onInput={e => handleInput(e.target.value)}></input>
         </Show>
-      </td>
-      <td>{_props.host.Iface}</td>
-      <td><a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a><StaticLabel host={_props.host}></StaticLabel></td>
-      <td>{_props.host.Mac}<PrivateMac mac={_props.host.Mac}></PrivateMac></td>
-      <td title={_props.host.Hw}>{hw.length > 12 ? hw.slice(0,12)+".." : hw}</td>
-      <td class="text-nowrap" title={_props.host.First || "Seen before this was recorded"}>{_props.host.First.slice(0, 10) || "-"}</td>
-      <td class="text-nowrap">{_props.host.Date}</td>
-      <td>
-        <div class="form-check form-switch">
-          <input class="form-check-input" type="checkbox" checked={known()}
-            onClick={handleToggle}></input>
-        </div>
-      </td>
-      <td>{now}</td>
-      <td>
-        <Show
-          when={editNames()}
-          fallback={
-          <a href={"/host/" + _props.host.ID}>
-            <i class="bi bi-three-dots-vertical my-btn p-2" title="More"></i>
-          </a>}
-        >
-          <input
-            type="checkbox"
-            class="form-check-input"
-            checked={selectedIDs().includes(_props.host.ID)}
-            onChange={e => handleCheck((e.target as HTMLInputElement).checked)}
-          />
+        <small>{hwName(_props.host)}</small>
+      </div>
+      <div class="address">
+        <a class="ip" href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a>
+        <small><StaticLabel host={_props.host}></StaticLabel></small>
+      </div>
+      <div class="hw-mac">
+        <span class="mono">{_props.host.Mac}</span>
+        <small>{_props.host.Iface}<PrivateMac mac={_props.host.Mac}></PrivateMac></small>
+      </div>
+      <div class="seen" title={"Last seen " + _props.host.Date}>
+        {_props.host.Now === 1 ? "Online" : _props.host.Date}
+        <Show when={_props.host.First}>
+          <small title={_props.host.First}>first seen {_props.host.First.slice(0, 10)}</small>
         </Show>
-      </td>
-    </tr>
+      </div>
+      <div class="known">
+        <input class="switch" type="checkbox" role="switch" aria-label="Known" title="Known" checked={known()}
+          onClick={handleToggle}></input>
+      </div>
+    </li>
   )
 }
 

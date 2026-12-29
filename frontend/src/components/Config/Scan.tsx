@@ -5,35 +5,35 @@ import { apiPath } from "../../functions/api"
 function Scan() {
 
   return (
-    <div class="card border-primary">
-      <div class="card-header">Scan settings</div>
-      <div class="card-body table-responsive">
+    <div class="card">
+      <h2>Scan settings</h2>
+      <div>
         <form action={apiPath + '/api/config_settings/'} method="post">
-          <table class="table table-borderless"><tbody>
+          <table><tbody>
             <tr>
               <td>Interfaces</td>
-              <td><input name="ifaces" type="text" class="form-control" value={appConfig().Ifaces}></input></td>
+              <td><input name="ifaces" type="text" class="field" value={appConfig().Ifaces}></input></td>
             </tr>
             <tr>
               <td>Timeout (seconds)</td>
-              <td><input name="timeout" type="number" class="form-control" value={appConfig().Timeout}></input></td>
+              <td><input name="timeout" type="number" class="field" value={appConfig().Timeout}></input></td>
             </tr>
             <tr>
               <td>Args for arp-scan</td>
-              <td><input name="arpargs" type="text" class="form-control" value={appConfig().ArpArgs}></input></td>
+              <td><input name="arpargs" type="text" class="field" value={appConfig().ArpArgs}></input></td>
             </tr>
             <tr>
               <td>Arp Strings</td>
               <td>
                 <For each={appConfig().ArpStrs}>{arpStr =>
-                  <input name="arpstrs" type="text" class="form-control" value={arpStr}></input>
+                  <input name="arpstrs" type="text" class="field" value={arpStr}></input>
                 }</For>
-                <input name="arpstrs" type="text" class="form-control"></input>
+                <input name="arpstrs" type="text" class="field"></input>
               </td>
             </tr>
             <tr>
               <td>Log level</td>
-              <td><select name="log" class="form-select">
+              <td><select name="log" class="field">
               <For each={["debug","info","warn","error"]}>{level =>
                 <Show
                   when={level == appConfig().LogLevel}
@@ -46,11 +46,11 @@ function Scan() {
             </tr>
             <tr>
               <td>Trim History (hours)</td>
-              <td><input name="trim" type="number" class="form-control" value={appConfig().TrimHist}></input></td>
+              <td><input name="trim" type="number" class="field" value={appConfig().TrimHist}></input></td>
             </tr>
             <tr>
               <td>Use DB</td>
-              <td><select name="usedb" class="form-select">
+              <td><select name="usedb" class="field">
                 <Show
                   when={appConfig().UseDB == "sqlite"}
                   fallback={<>
@@ -66,12 +66,12 @@ function Scan() {
             <tr>
               <td>PG Connect URL</td>
               <td>
-                <textarea name="pgconnect" class="form-control" style="width: 100%;" rows="3" wrap="soft">{appConfig().PGConnect}</textarea>
+                <textarea name="pgconnect" class="field" style="width: 100%;" rows="3" wrap="soft">{appConfig().PGConnect}</textarea>
               </td>
             </tr>
             <tr>
-              <td><button type="submit" class="btn btn-primary">Save</button></td>
-              <td class="text-muted">*Pressing <b>Save</b> button will trigger rescan</td>
+              <td><button type="submit" class="btn primary">Save</button></td>
+              <td>*Pressing <b>Save</b> button will trigger rescan</td>
             </tr>
             </tbody></table>
         </form>

@@ -20,8 +20,8 @@ function load(): Sort {
 
 export const [sort, setSort] = createSignal<Sort>(load());
 
-export function sortBy(field: SortField) {
-  const s = { field, asc: sort().field === field ? !sort().asc : true };
+export function sortBy(field: SortField, asc: boolean) {
+  const s = { field, asc };
   setSort(s);
   localStorage.setItem(KEY, JSON.stringify(s));
   applySort();

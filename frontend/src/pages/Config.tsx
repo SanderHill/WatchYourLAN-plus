@@ -8,28 +8,16 @@ import Scan from "../components/Config/Scan"
 function Config() {
 
   return (
-    <div class="row">
-      <div class="col-md">
-        
+    <div class="columns">
+      <div>
         <Basic></Basic>
-        
-        <div class="mt-4">
-          <Donate></Donate>
-        </div>
-        <div class="mt-4 mb-4">
-          <Scan></Scan>
-        </div>
+        <Scan></Scan>
+        <Donate></Donate>
       </div>
-      <div class="col-md">
-        
+      <div>
         <Influx></Influx>
-        
-        <div class="mt-4">
-          <Prometheus></Prometheus>
-        </div>
-        <div class="mt-4">
-          <About></About>
-        </div>
+        <Prometheus></Prometheus>
+        <About></About>
       </div>
     </div>
   )

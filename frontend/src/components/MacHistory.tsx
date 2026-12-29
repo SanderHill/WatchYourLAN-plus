@@ -28,7 +28,7 @@ function MacHistory(_props: any) {
         when={index() < show()}
       >
         <i title={"Date:"+h.Date+"\nIface:"+h.Iface+"\nIP:"+h.IP+"\nKnown:"+h.Known} 
-        class={h.Now === 0?"my-box-off":"my-box-on"}></i>
+        class={h.Now === 0 ? "box" : "box on"}></i>
       </Show>
     }</For>
   )

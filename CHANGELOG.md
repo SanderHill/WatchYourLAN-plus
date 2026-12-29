@@ -13,6 +13,8 @@ All notable changes to this project will be documented in this file.
 - Dependabot
 
 ### Changed
+- New interface, dark and light. It replaces the Bootstrap themes and loads nothing from the internet
+- `THEME`, `NODEPATH` and `-n` are no longer used
 - Hosts are sorted by IP by default
 - Filters can be combined, are remembered and stay active while sorting and searching
 - Frontend is built in the Dockerfile, assets have a hash in their name

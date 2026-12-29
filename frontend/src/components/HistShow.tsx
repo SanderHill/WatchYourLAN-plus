@@ -10,7 +10,7 @@ function HistShow(_props: any) {
   };
 
   return (
-    <input class="form-control" onInput={e => handleSaveShow(e.target.value)} placeholder="Show elements" title="Nomber of elements to show" style="max-width: 10em;"></input>
+    <input class="field" type="number" min="1" onInput={e => handleSaveShow(e.target.value)} placeholder="Show elements" title="Number of elements to show" style="width: 11em;"></input>
   )
 }
 

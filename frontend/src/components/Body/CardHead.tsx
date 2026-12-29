@@ -1,10 +1,16 @@
-import { createSignal, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import { editNames, setEditNames, setSelectedIDs } from "../../functions/exports";
 import { selectedHosts } from "../../functions/select";
-import Filter from "../Filter";
+import { sort, sortBy, SortField } from "../../functions/sort";
 import Search from "../Search";
+import SelectAll from "./SelectAll";
 import { getHosts } from "../../functions/atstart";
 import { apiDelHost, apiSetKnown } from "../../functions/api";
+
+const sortFields: [string, SortField][] = [
+  ["IP", "IP"], ["name", "Name"], ["hardware", "Hw"], ["MAC", "Mac"], ["interface", "Iface"],
+  ["first seen", "First"], ["last seen", "Date"], ["known", "Known"], ["online", "Now"],
+];
 
 function CardHead() {
 
@@ -43,32 +49,27 @@ function CardHead() {
   const disabled = () => busy() || selectedHosts().length === 0;
 
   return (
-    <div class="row">
-      <div class="col-xl-auto mt-1 mb-1">
-        <div class="d-flex justify-left">
-        <Filter></Filter>
-        </div>
-      </div>
-      <div class="col-xl mt-1 mb-1">
-        <div class="d-flex justify-content-between">
+    <>
+      <div class="toolbar">
         <Search></Search>
-        <Show
-          when={editNames()}
-          fallback={<button class="btn btn-outline-primary" title="Toggle edit" onClick={[handleEditNames, true]}>Edit</button>}
-        >
-          <button class="btn btn-primary" title="Toggle edit" onClick={[handleEditNames, false]}>Edit</button>
-        </Show>
-        </div>
+        <select class="field" aria-label="Sort by" value={sort().field}
+          onChange={e => sortBy(e.currentTarget.value as SortField, true)}>
+          <For each={sortFields}>{([label, field]) => <option value={field}>Sort by {label}</option>}</For>
+        </select>
+        <button type="button" class="btn" title="Reverse the order" aria-label="Reverse the order"
+          onClick={() => sortBy(sort().field, !sort().asc)}>{sort().asc ? "\u2191" : "\u2193"}</button>
+        <button type="button" class={editNames() ? "btn primary" : "btn"} aria-pressed={editNames()}
+          onClick={() => handleEditNames(!editNames())}>Edit</button>
       </div>
       <Show when={editNames()}>
-        <div class="col-12 mt-1 mb-1 d-flex flex-wrap align-items-center justify-content-end gap-2">
-          <span class="me-2">{selectedHosts().length} selected</span>
-          <button type="button" disabled={disabled()} onClick={() => forSelected(id => apiSetKnown(id, true))} class="btn btn-outline-primary">Mark as known</button>
-          <button type="button" disabled={disabled()} onClick={() => forSelected(id => apiSetKnown(id, false))} class="btn btn-outline-primary">Mark as unknown</button>
-          <button type="button" disabled={disabled()} onClick={handleDel} class="btn btn-outline-danger">Delete selected</button>
+        <div class="toolbar bulk">
+          <label><SelectAll></SelectAll>{selectedHosts().length} selected</label>
+          <button type="button" disabled={disabled()} onClick={() => forSelected(id => apiSetKnown(id, true))} class="btn">Mark as known</button>
+          <button type="button" disabled={disabled()} onClick={() => forSelected(id => apiSetKnown(id, false))} class="btn">Mark as unknown</button>
+          <button type="button" disabled={disabled()} onClick={handleDel} class="btn danger">Delete selected</button>
         </div>
       </Show>
-    </div>
+    </>
   )
 }
 

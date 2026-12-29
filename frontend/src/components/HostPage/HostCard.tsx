@@ -41,10 +41,10 @@ function HostCard(_props: any) {
   };
 
   return (
-    <div class="card border-primary">
-      <div class="card-header">Host</div>
-      <div class="card-body table-responsive">
-        <table class="table table-striped table-hover">
+    <div class="card">
+      <h2>Host</h2>
+      <div>
+        <table>
           <tbody>
           <tr>
             <td>ID</td>
@@ -53,7 +53,7 @@ function HostCard(_props: any) {
           <tr>
             <td>Name</td>
             <td>
-            <input type="text" class="form-control" value={_props.host.Name} placeholder={staticOf(_props.host)?.Name}
+            <input type="text" class="field" value={_props.host.Name} placeholder={staticOf(_props.host)?.Name}
               onInput={e => handleInput(e.target.value)}></input>
             </td>
           </tr>
@@ -68,12 +68,12 @@ function HostCard(_props: any) {
           <tr>
             <td>IP</td>
             <td>
-              <a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a><StaticLabel host={_props.host}></StaticLabel>
+              <a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a>{" "}<StaticLabel host={_props.host}></StaticLabel>
             </td>
           </tr>
           <tr>
             <td>MAC</td>
-            <td>{_props.host.Mac}<PrivateMac mac={_props.host.Mac}></PrivateMac></td>
+            <td><span class="mono">{_props.host.Mac}</span><PrivateMac mac={_props.host.Mac}></PrivateMac></td>
           </tr>
           <tr>
             <td>Hardware</td>
@@ -90,8 +90,8 @@ function HostCard(_props: any) {
           <tr>
             <td>Known</td>
             <td>
-              <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" 
+              <div>
+                <input class="switch" type="checkbox" 
                     onClick={handleToggle}
                     checked={_props.host.Known == 1
                       ? true
@@ -103,17 +103,12 @@ function HostCard(_props: any) {
           </tr>
           <tr>
             <td>Online</td>
-            <td>{_props.host.Now == 1
-                  ? <i class="bi bi-check-circle-fill" style="color:var(--bs-success);"></i>
-                  : <i class="bi bi-circle-fill" style="color:var(--bs-gray-500);"></i>
-                }
-                &nbsp;&nbsp;&nbsp;
-                <button type="button" onClick={handleWOL} class="btn btn-outline-success">Wake-on-LAN</button>
+            <td><div class="inline">{_props.host.Now == 1 ? "Yes" : "No"} <button type="button" onClick={handleWOL} class="btn">Wake-on-LAN</button></div>
             </td>
           </tr>
           </tbody>
         </table>
-        <button type="button" onClick={handleDel} class="btn btn-outline-danger">Delete host</button>
+        <button type="button" style="margin-top: 14px;" onClick={handleDel} class="btn danger">Delete host</button>
       </div>
     </div>
   )

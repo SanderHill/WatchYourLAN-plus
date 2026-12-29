@@ -11,7 +11,7 @@ function SelectAll() {
   });
 
   return (
-    <input ref={box} type="checkbox" class="form-check-input" title="Select all"
+    <input ref={box} type="checkbox" class="check" title="Select all"
       onChange={e => selectAll(e.currentTarget.checked)}></input>
   )
 }

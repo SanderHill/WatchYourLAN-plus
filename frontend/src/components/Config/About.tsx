@@ -11,19 +11,13 @@ function About() {
   });
 
   return (
-    <div class="card border-primary">
-      <div class="card-header">
-        About (<a href="https://github.com/SanderHill/WatchYourLAN-plus/blob/main/CHANGELOG.md" target="_blank">{version()}</a>)
-      </div>
-      <div class="card-body table-responsive">
-        <table class="table table-striped"><tbody>
+    <div class="card about">
+      <h2>About (<a href="https://github.com/SanderHill/WatchYourLAN-plus/blob/main/CHANGELOG.md" target="_blank">{version()}</a>)</h2>
+      <div>
+        <table><tbody>
           <tr>
             <td><b>Swagger API docs</b></td>
             <td><a href="/swagger/index.html" target="_blank">/swagger/index.html</a></td>
-          </tr>
-          <tr>
-            <td><b>Local node-bootstrap URL</b></td>
-            <td>local themes and fonts (optional). If empty, the app will pull everything from <code>cdn</code></td>
           </tr>
           <tr>
             <td><b>Shoutrrr URL</b></td>

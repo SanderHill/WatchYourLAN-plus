@@ -6,7 +6,7 @@ function Search() {
   onCleanup(() => setSearch(""));
 
   return (
-    <input onInput={e => setSearch(e.target.value)} class="form-control" placeholder="Search" style="max-width: 10em;" title="Search"></input>
+    <input onInput={e => setSearch(e.target.value)} class="field search" type="search" placeholder="Search name, IP, MAC or hardware" aria-label="Search"></input>
   )
 }
 

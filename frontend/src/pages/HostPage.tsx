@@ -21,19 +21,13 @@ function HostPage() {
 
   return (
     <>
-    <div class="row">
-      <div class="col-md">
+      <div class="columns">
         <HostCard host={currentHost()}></HostCard>
-      </div>
-      <div class="col-md">
         <Ping IP={currentHost().IP}></Ping>
       </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-md">
+      <div class="wide">
         <HistCard mac={currentHost().Mac}></HistCard>
       </div>
-    </div>
     </>
   )
 }

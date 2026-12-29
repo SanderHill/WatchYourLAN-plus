@@ -1,5 +1,4 @@
 import { createEffect, createSignal, For } from "solid-js"
-import Filter from "../components/Filter"
 import { allHosts, histUpdOnFilter, Host, setHistUpdOnFilter, setShow, show } from "../functions/exports"
 import MacHistory from "../components/MacHistory"
 import HistShow from "../components/HistShow"
@@ -23,30 +22,24 @@ function History() {
   });
 
   return (
-    <div class="card border-primary">
-      <div class="card-header d-flex flex-wrap justify-content-between align-items-start gap-2">
-        <Filter></Filter>
+    <>
+      <div class="toolbar">
         <HistShow name="histShow"></HistShow>
       </div>
-      <div class="card-body">
-        <table class="table table-striped table-hover">
-          <tbody>
-            <For each={hosts()}>{(host, index) =>
-            <tr>
-              <td class="opacity-50" style="width: 2em;">{index()+1}.</td>
-              <td>
-                <a href={"/host/"+host.ID}>{shownName(host)}</a><br></br>
-                <a href={"http://"+host.IP}>{host.IP}</a>
-              </td>
-              <td>
-                <MacHistory mac={host.Mac} date=""></MacHistory>
-              </td>
-            </tr>
-            }</For>
-          </tbody> 
-        </table>
-      </div>
-    </div>
+      <ul class="hosts history">
+        <For each={hosts()} fallback={<li class="empty">No hosts to show</li>}>{(host) =>
+          <li class={"host " + (host.Now === 1 ? "online" : "offline")}>
+            <div>
+              <a class="name" href={"/host/" + host.ID}>{shownName(host) || "No name"}</a>
+              <small><a class="ip" href={"http://" + host.IP} target="_blank">{host.IP}</a></small>
+            </div>
+            <div class="boxes">
+              <MacHistory mac={host.Mac} date=""></MacHistory>
+            </div>
+          </li>
+        }</For>
+      </ul>
+    </>
   )
 }
 

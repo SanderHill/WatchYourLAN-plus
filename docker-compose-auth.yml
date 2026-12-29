@@ -13,7 +13,6 @@ services:
       PORT: "8840"                      # optional, default: 8840
       TIMEOUT: "120"                    # optional, time in seconds, default: 120
       SHOUTRRR_URL: ""                  # optional, set url to notify
-      THEME: "sand"                     # optional
       COLOR: "dark"                     # optional
 
 # WARNING! WYL needs 'host' network mode to work. So, WYL port will be exposed in this setup. You need to limit access to it with firewall or other measures

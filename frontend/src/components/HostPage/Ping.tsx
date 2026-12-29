@@ -46,26 +46,26 @@ function Ping(_props: any) {
   }
 
   return (
-    <div class="card border-primary">
-      <div class="card-header">Port Scan</div>
-      <div class="card-body">
-        <form class="input-group">
-          <input type="text" class="form-control" placeholder="1"
+    <div class="card">
+      <h2>Port Scan</h2>
+      <div>
+        <form class="inline" style="flex-wrap: nowrap;">
+          <input type="text" class="field" placeholder="1" aria-label="First port"
             onInput={e => setBegin(e.target.value)}></input>
-          <input type="text" class="form-control" placeholder="65535"
+          <input type="text" class="field" placeholder="65535" aria-label="Last port"
             onInput={e => setEnd(e.target.value)}></input>
-          <button type="button" onClick={handleScan} class="btn btn-primary">Scan</button>
+          <button type="button" onClick={handleScan} class="btn primary">Scan</button>
         </form>
         {curPort() != ""
-        ? <div class="d-flex justify-content-between mt-2">
-            <button type="button" onClick={handleStop} class="btn btn-warning">Stop/Continue</button>
+        ? <div class="inline between wide">
+            <button type="button" onClick={handleStop} class="btn">Stop/Continue</button>
             <div>Scanning port: {curPort()}</div>
           </div>
         : <></>
         }
-        <div class="mt-2">
+        <div class="ports">
         <For each={foundPorts()}>{(port) =>
-          <a class="me-4" href={"http://" + _props.IP + ":" + port} target="_blank">{port}</a>
+          <a href={"http://" + _props.IP + ":" + port} target="_blank">{port}</a>
         }</For>
         </div>
       </div>
