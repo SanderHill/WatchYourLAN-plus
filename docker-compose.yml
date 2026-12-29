@@ -7,8 +7,7 @@ services:
   #   ports:
   #   - 8850:8850
   wyl:
-    image: aceberg/watchyourlan           # dockerhub
-    # image: ghcr.io/aceberg/watchyourlan # or github
+    image: sandervdh76/watchyourlan-plus
     network_mode: "host"      
     restart: unless-stopped
     # uncomment those if you are using local node-bootstrap:

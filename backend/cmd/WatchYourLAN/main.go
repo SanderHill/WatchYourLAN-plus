@@ -1,7 +1,7 @@
 // @title WatchYourLAN API
 // @version 0.1
 // @description Lightweight network IP scanner written in Go
-// @contact.url   https://github.com/aceberg/WatchYourLAN
+// @contact.url   https://github.com/SanderHill/WatchYourLAN-plus
 // @license.name  MIT
 // @license.url   https://opensource.org/licenses/MIT
 // @BasePath /api/

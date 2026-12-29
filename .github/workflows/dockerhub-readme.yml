@@ -1,0 +1,27 @@
+name: Docker Hub README
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/workflows/dockerhub-readme.yml
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: sandervdh76/watchyourlan-plus
+          short-description: "Lightweight network IP scanner with web GUI. Fork of aceberg/WatchYourLAN."
+          readme-filepath: ./README.md

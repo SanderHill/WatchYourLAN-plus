@@ -50,7 +50,7 @@ function Header() {
         </ul>
         <ul class="navbar-nav">
           <li class="nav-item">
-            <a class="nav-link active fs-3 ms-md-2" target="_blank" href="https://github.com/aceberg/WatchYourLAN" title="Github"><i class="bi bi-github"></i></a>
+            <a class="nav-link active fs-3 ms-md-2" target="_blank" href="https://github.com/SanderHill/WatchYourLAN-plus" title="Github"><i class="bi bi-github"></i></a>
           </li>
         </ul>
       </div>

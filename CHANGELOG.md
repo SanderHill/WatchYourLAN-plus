@@ -1,6 +1,21 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## Unreleased (WatchYourLAN-plus)
+### Added
+- Label and filter for private (random) MAC addresses
+- Docker images on Docker Hub for `amd64` and `arm64`
+- Dependabot
+
+### Changed
+- Filters can be combined, are remembered and stay active while sorting and searching
+- Frontend is built in the Dockerfile, assets have a hash in their name
+- Upd to `go 1.27`, `vite 8` and new base images
+- README and links point to this fork
+
+### Fixed
+- History page was empty when opened directly or refreshed
+
 ## [v2.1.4] - 2025-09-10
 ### Added
 - Swagger API docs (`/swagger/index.html`)
