@@ -1,6 +1,7 @@
-import { createSignal, For } from "solid-js";
-import { Host } from "../../functions/exports";
+import { createSignal, For, Show } from "solid-js";
+import { editNames, Host } from "../../functions/exports";
 import { sortByAnyField } from "../../functions/sort";
+import SelectAll from "./SelectAll";
 
 function TableHead() {
 
@@ -36,7 +37,14 @@ function TableHead() {
             title={"Sort by " + key}
           ></i></th>
         }</For>
-        <th style="width: 2em;" title="Edit"><i class="bi bi-pencil-fill"></i></th>
+        <th style="width: 2em;">
+          <Show
+            when={editNames()}
+            fallback={<i class="bi bi-pencil-fill" title="Edit"></i>}
+          >
+            <SelectAll></SelectAll>
+          </Show>
+        </th>
       </tr>
     </thead>
   )

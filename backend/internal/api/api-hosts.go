@@ -118,3 +118,37 @@ func editHost(c *gin.Context) {
 
 	c.IndentedJSON(http.StatusOK, "OK")
 }
+
+// setKnown godoc
+// @Summary      Set known status
+// @Description  Mark a host as known (1) or unknown (0), without changing anything else
+// @Tags         hosts
+// @Produce      json
+// @Param        id     path      string  true  "Host ID"
+// @Param        known  path      string  true  "1 for known, 0 for unknown"
+// @Success      200    {string}  string  "OK"
+// @Failure      400    {string}  string  "Bad request"
+// @Failure      404    {string}  string  "Host not found"
+// @Router       /host/known/{id}/{known} [get]
+func setKnown(c *gin.Context) {
+
+	known := c.Param("known")
+	if known != "0" && known != "1" {
+		c.IndentedJSON(http.StatusBadRequest, "known must be 0 or 1")
+		return
+	}
+
+	host := getHostByID(c.Param("id")) // functions.go
+	if host.ID == 0 {
+		c.IndentedJSON(http.StatusNotFound, "Host not found")
+		return
+	}
+
+	host.Known = 0
+	if known == "1" {
+		host.Known = 1
+	}
+	gdb.Update("now", host)
+
+	c.IndentedJSON(http.StatusOK, "OK")
+}

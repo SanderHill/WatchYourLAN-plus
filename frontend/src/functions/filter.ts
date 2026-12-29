@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 import { bkpHosts, Host, setAllHosts } from "./exports";
-import { isPrivateMac } from "./mac";
+import { hwName, isPrivateMac } from "./mac";
 
 // Independent filters; "" means: show everything.
 export type Filters = { Iface: string; Known: string; Now: string; Mac: string };
@@ -18,6 +18,14 @@ function load(): Filters {
 
 export const [filters, setFilters] = createSignal<Filters>(load());
 
+// Not saved: the search only lasts as long as the search box
+const [searchText, setSearchText] = createSignal("");
+
+export function setSearch(s: string) {
+  setSearchText(s.toLowerCase());
+  applyFilters();
+}
+
 export function applyFilters() {
   const f = filters();
   let hosts: Host[] = bkpHosts();
@@ -25,6 +33,9 @@ export function applyFilters() {
   if (f.Known !== "") hosts = hosts.filter((h) => String(h.Known) == f.Known);
   if (f.Now !== "") hosts = hosts.filter((h) => String(h.Now) == f.Now);
   if (f.Mac !== "") hosts = hosts.filter((h) => isPrivateMac(h.Mac) == (f.Mac == "private"));
+  const s = searchText();
+  if (s !== "") hosts = hosts.filter((h) =>
+    [h.Name, h.Iface, h.IP, h.Mac, hwName(h), h.Date].some((v) => v.toLowerCase().includes(s)));
   setAllHosts(hosts);
 }
 

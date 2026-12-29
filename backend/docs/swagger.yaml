@@ -306,6 +306,39 @@ paths:
       summary: Delete host
       tags:
       - hosts
+  /host/known/{id}/{known}:
+    get:
+      description: Mark a host as known (1) or unknown (0), without changing anything
+        else
+      parameters:
+      - description: Host ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 1 for known, 0 for unknown
+        in: path
+        name: known
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad request
+          schema:
+            type: string
+        "404":
+          description: Host not found
+          schema:
+            type: string
+      summary: Set known status
+      tags:
+      - hosts
   /notify_test:
     get:
       description: Trigger a test notification to verify notification settings

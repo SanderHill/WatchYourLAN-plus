@@ -3,6 +3,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased (WatchYourLAN-plus)
 ### Added
+- Select all hosts in the current view and mark them as known, unknown or delete them
+- API: `/api/host/known/{id}/{known}`
 - Label and filter for private (random) MAC addresses
 - Docker images on Docker Hub for `amd64` and `arm64`
 - Dependabot
@@ -14,6 +16,7 @@ All notable changes to this project will be documented in this file.
 - README and links point to this fork
 
 ### Fixed
+- Search is kept when the host list refreshes
 - History page was empty when opened directly or refreshed
 
 ## [v2.1.4] - 2025-09-10

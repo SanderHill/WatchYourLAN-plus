@@ -16,7 +16,7 @@ export function runAtStart() {
 export async function getHosts() {
   const hosts = await apiGetAllHosts();
 
-  if (hosts !== null && hosts.length > 0) {
+  if (hosts !== null) {
     // One update, so pages never see the list before it is sorted and filtered
     batch(() => {
       setAllHosts(hosts);

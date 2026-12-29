@@ -283,6 +283,54 @@ const docTemplate = `{
                 }
             }
         },
+        "/host/known/{id}/{known}": {
+            "get": {
+                "description": "Mark a host as known (1) or unknown (0), without changing anything else",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "hosts"
+                ],
+                "summary": "Set known status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Host ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "1 for known, 0 for unknown",
+                        "name": "known",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "404": {
+                        "description": "Host not found",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
         "/host/{id}": {
             "get": {
                 "description": "Retrieve detailed information about a host by its unique ID",

@@ -53,6 +53,15 @@ export const apiDelHost = async (id:number) => {
   return res;
 };
 
+export const apiSetKnown = async (id:number, known:boolean) => {
+
+  const url = apiPath+'/api/host/known/'+id+'/'+(known ? 1 : 0);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(await res.text());
+
+  return await res.json();
+};
+
 export const apiPortScan = async (ip:string, port:number) => {
 
   const url = apiPath+'/api/port/'+ip+'/'+port;
