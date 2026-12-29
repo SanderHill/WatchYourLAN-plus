@@ -1,4 +1,4 @@
-import { createEffect, For, Show } from "solid-js"
+import { createEffect, createSignal, For } from "solid-js"
 import Filter from "../components/Filter"
 import { allHosts, histUpdOnFilter, Host, setHistUpdOnFilter, setShow, show } from "../functions/exports"
 import MacHistory from "../components/MacHistory"
@@ -6,35 +6,31 @@ import HistShow from "../components/HistShow"
 
 function History() {
 
-  let hosts: Host[] = [];
-  hosts.push(...allHosts);
+  // Own copy, so the minutely refresh of allHosts does not rebuild every row
+  const [hosts, setHosts] = createSignal<Host[]>([...allHosts]);
 
   const showStr = localStorage.getItem("histShow") as string;
   setShow(+showStr);
   (show() === 0 || isNaN(show())) ? setShow(200) : '';
   
   createEffect(() => {
-    if (histUpdOnFilter()) {
-      hosts = [];
-      hosts.push(...allHosts);
-      console.log("Upd on Filter");
+    // On a direct visit the hosts arrive after this page is shown
+    if (histUpdOnFilter() || (hosts().length === 0 && allHosts.length > 0)) {
+      setHosts([...allHosts]);
       setHistUpdOnFilter(false);
     }
   });
 
   return (
     <div class="card border-primary">
-      <div class="card-header d-flex justify-content-between">
+      <div class="card-header d-flex justify-content-between align-items-start">
         <Filter></Filter>
         <HistShow name="histShow"></HistShow>
       </div>
       <div class="card-body">
         <table class="table table-striped table-hover">
           <tbody>
-          <Show
-            when={!histUpdOnFilter()}
-          >
-            <For each={hosts}>{(host, index) =>
+            <For each={hosts()}>{(host, index) =>
             <tr>
               <td class="opacity-50" style="width: 2em;">{index()+1}.</td>
               <td>
@@ -46,7 +42,6 @@ function History() {
               </td>
             </tr>
             }</For>
-          </Show>
           </tbody> 
         </table>
       </div>
