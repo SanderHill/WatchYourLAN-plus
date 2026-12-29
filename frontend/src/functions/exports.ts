@@ -9,6 +9,7 @@ export interface Host {
 	IP:    string;
 	Mac:   string;
 	Hw:    string;
+	First: string;
 	Date:  string;
 	Known: number;
 	Now:   number;
@@ -49,6 +50,7 @@ export const emptyHost:Host = {
 	IP:    "",
 	Mac:   "",
 	Hw:    "",
+	First: "",
 	Date:  "",
 	Known: 0,
 	Now:   0,

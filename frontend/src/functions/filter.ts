@@ -39,7 +39,7 @@ export function applyFilters() {
   if (f.Static === "other") hosts = hosts.filter((h) => staticState(h) === "other");
   const s = searchText();
   if (s !== "") hosts = hosts.filter((h) =>
-    [shownName(h), h.Iface, h.IP, h.Mac, hwName(h), h.Date].some((v) => v.toLowerCase().includes(s)));
+    [shownName(h), h.Iface, h.IP, h.Mac, hwName(h), h.First, h.Date].some((v) => v.toLowerCase().includes(s)));
   setAllHosts(hosts);
 }
 
@@ -54,17 +54,4 @@ export function resetFilters() {
   setFilters({ ...empty });
   localStorage.setItem(KEY, JSON.stringify(empty));
   applyFilters();
-}
-
-// Keep existing callers working
-export function filterAtStart() {
-  applyFilters();
-}
-
-export function filterFunc(field: keyof Host, value: any) {
-  if (field == "Iface" || field == "Known" || field == "Now") {
-    setFilter(field, value === null || value === undefined ? "" : String(value));
-  } else {
-    resetFilters();
-  }
 }

@@ -1,40 +1,26 @@
-import { createSignal, For, Show } from "solid-js";
-import { editNames, Host } from "../../functions/exports";
-import { sortByAnyField } from "../../functions/sort";
+import { For, Show } from "solid-js";
+import { editNames } from "../../functions/exports";
+import { sort, sortBy, SortField } from "../../functions/sort";
 import SelectAll from "./SelectAll";
 
+const columns: [string, SortField][] = [
+  ["Name", "Name"], ["Iface", "Iface"], ["IP", "IP"], ["MAC", "Mac"], ["Hardware", "Hw"],
+  ["First seen", "First"], ["Last seen", "Date"], ["Known", "Known"], ["On", "Now"],
+];
+
 function TableHead() {
-
-  const [sortField, setSortField] = createSignal<string>('');
-  
-  const showSort = () => {
-    let field = localStorage.getItem("sortField") as string;
-    field === "Mac" ? field = "MAC" : '';
-    field === "Hw" ? field = "Hardware" : '';
-    field === "Now" ? field = "On" : '';
-    setSortField(field);
-  };
-  showSort();
-
-  const handleSort = (sortBy: string) => {
-    setSortField(sortBy);
-    sortBy === "MAC" ? sortBy = "Mac" : '';
-    sortBy === "Hardware" ? sortBy = "Hw" : '';
-    sortBy === "On" ? sortBy = "Now" : '';
-    sortByAnyField(sortBy as keyof Host);
-  };
 
   return (
     <thead>
       <tr>
         <th style="width: 2em;"></th>
-        <For each={["Name", "Iface", "IP", "MAC", "Hardware", "Date", "Known", "On"]}>{(key) =>
-          <th 
-            style={key === sortField() ? "color: var(--bs-primary);" : ''}
-          >{key} <i
-            class="bi bi-sort-down-alt my-btn"
-            onClick={[handleSort, key]}
-            title={"Sort by " + key}
+        <For each={columns}>{([label, field]) =>
+          <th
+            style={field === sort().field ? "color: var(--bs-primary);" : ''}
+          >{label} <i
+            class={"bi my-btn " + (field === sort().field && !sort().asc ? "bi-sort-up" : "bi-sort-down-alt")}
+            onClick={[sortBy, field]}
+            title={"Sort by " + label}
           ></i></th>
         }</For>
         <th style="width: 2em;">

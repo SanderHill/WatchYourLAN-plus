@@ -19,8 +19,7 @@ function TableRow(_props: any) {
     now = <i class="bi bi-check-circle-fill" style="color:var(--bs-success);"></i>;
   };
 
-  let known:boolean;
-  _props.host.Known === 1 ? known = true : known = false;
+  const [known, setKnown] = createSignal(_props.host.Known === 1);
 
   const debouncedApi = debounce(async (val: string) => {
     await apiEditHost(_props.host.ID, val, "");
@@ -31,6 +30,7 @@ function TableRow(_props: any) {
     debouncedApi(n);
   };
   const handleToggle = async () => {
+    setKnown(!known());
     await apiEditHost(_props.host.ID, name(), "toggle");
   };
 
@@ -51,7 +51,7 @@ function TableRow(_props: any) {
       <td>
         <Show
           when={editNames()}
-          fallback={name() || staticOf(_props.host)?.Name}
+          fallback={<>{name() || staticOf(_props.host)?.Name}<Show when={!known()}>{" "}<span class="badge text-bg-primary" title="Not marked as known yet">new</span></Show></>}
         >
           <input type="text" class="form-control" value={name()} placeholder={staticOf(_props.host)?.Name}
             onInput={e => handleInput(e.target.value)}></input>
@@ -61,10 +61,11 @@ function TableRow(_props: any) {
       <td><a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a><StaticLabel host={_props.host}></StaticLabel></td>
       <td>{_props.host.Mac}<PrivateMac mac={_props.host.Mac}></PrivateMac></td>
       <td title={_props.host.Hw}>{hw.length > 12 ? hw.slice(0,12)+".." : hw}</td>
-      <td>{_props.host.Date}</td>
+      <td class="text-nowrap" title={_props.host.First || "Seen before this was recorded"}>{_props.host.First.slice(0, 10) || "-"}</td>
+      <td class="text-nowrap">{_props.host.Date}</td>
       <td>
         <div class="form-check form-switch">
-          <input class="form-check-input" type="checkbox" checked={known}
+          <input class="form-check-input" type="checkbox" checked={known()}
             onClick={handleToggle}></input>
         </div>
       </td>

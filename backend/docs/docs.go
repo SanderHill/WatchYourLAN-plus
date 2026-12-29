@@ -691,6 +691,10 @@ const docTemplate = `{
                 "dns": {
                     "type": "string"
                 },
+                "first": {
+                    "description": "Empty if seen before this was recorded",
+                    "type": "string"
+                },
                 "hw": {
                     "type": "string"
                 },

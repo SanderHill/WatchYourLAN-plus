@@ -80,7 +80,11 @@ function HostCard(_props: any) {
             <td title={_props.host.Hw}>{hwName(_props.host)}</td>
           </tr>
           <tr>
-            <td>Date</td>
+            <td>First seen</td>
+            <td>{_props.host.First || "-"}</td>
+          </tr>
+          <tr>
+            <td>Last seen</td>
             <td>{_props.host.Date}</td>
           </tr>
           <tr>

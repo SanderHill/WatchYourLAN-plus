@@ -41,6 +41,7 @@ type Host struct {
 	IP    string `gorm:"column:IP"`
 	Mac   string `gorm:"column:MAC"`
 	Hw    string `gorm:"column:HW"`
+	First string `gorm:"column:FIRST_SEEN"` // Empty if seen before this was recorded
 	Date  string `gorm:"column:DATE"`
 	Known int    `gorm:"column:KNOWN"`
 	Now   int    `gorm:"column:NOW"`

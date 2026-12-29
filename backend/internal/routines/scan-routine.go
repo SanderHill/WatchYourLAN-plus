@@ -59,6 +59,9 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 
 			aHost.Iface = fHost.Iface
 			aHost.IP = fHost.IP
+			if aHost.Date == "" { // Added by hand, never seen before
+				aHost.First = fHost.Date
+			}
 			aHost.Date = fHost.Date
 			aHost.Now = 1
 
@@ -70,6 +73,7 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 		gdb.Update("now", aHost)
 
 		aHost.ID = 0
+		aHost.First = ""
 		aHost.Date = time.Now().Format("2006-01-02 15:04:05")
 		gdb.Update("history", aHost)
 
@@ -83,6 +87,7 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 
 	for _, fHost := range foundHostsMap {
 
+		fHost.First = fHost.Date
 		fHost.Name, fHost.DNS = check.DNS(fHost)
 		notify.Unknown(fHost) // Log and Shoutrrr
 

@@ -3,6 +3,7 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased (WatchYourLAN-plus)
 ### Added
+- First seen and last seen, unknown hosts are marked *new* and stay on top
 - Static IP addresses from a `dnsmasq` configuration: label, warning and filter
 - API: `/api/static`
 - Select all hosts in the current view and mark them as known, unknown or delete them
@@ -12,6 +13,7 @@ All notable changes to this project will be documented in this file.
 - Dependabot
 
 ### Changed
+- Hosts are sorted by IP by default
 - Filters can be combined, are remembered and stay active while sorting and searching
 - Frontend is built in the Dockerfile, assets have a hash in their name
 - Upd to `go 1.27`, `vite 8` and new base images

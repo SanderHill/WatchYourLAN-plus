@@ -1,8 +1,7 @@
 import { batch } from "solid-js";
 import { apiGetAllHosts, apiGetStatic } from "./api";
 import { allHosts, setAllHosts, setBkpHosts, setIfaces } from "./exports";
-import { filterAtStart } from "./filter";
-import { sortAtStart } from "./sort";
+import { applySort } from "./sort";
 import { setStaticIPs } from "./static";
 
 export function runAtStart() {
@@ -25,8 +24,7 @@ export async function getHosts() {
       setBkpHosts(hosts);
 
       listIfaces();
-      sortAtStart();
-      filterAtStart();
+      applySort();
     });
   }
 }

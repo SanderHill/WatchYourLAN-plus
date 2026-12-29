@@ -73,6 +73,9 @@ definitions:
         type: string
       dns:
         type: string
+      first:
+        description: Empty if seen before this was recorded
+        type: string
       hw:
         type: string
       id:
