@@ -11,7 +11,7 @@ COPY frontend/ .
 RUN npm run build
 
 
-FROM --platform=$BUILDPLATFORM golang:alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
 
 COPY --from=xx / /
 
@@ -27,7 +27,7 @@ ARG TARGETPLATFORM
 RUN CGO_ENABLED=0 xx-go build -ldflags='-w -s' -o /WatchYourLAN ./cmd/WatchYourLAN
 
 
-FROM alpine
+FROM alpine:3.25
 
 WORKDIR /app
 

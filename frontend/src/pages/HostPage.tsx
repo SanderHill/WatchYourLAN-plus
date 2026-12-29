@@ -13,7 +13,7 @@ function HostPage() {
   const [currentHost, setCurrentHost] = createSignal<Host>(emptyHost);
 
   onMount(async () => {
-    const params = useParams();
+    const params = useParams<{ id: string }>();
     const host = await apiGetHost(params.id);
 
     setCurrentHost(host);
