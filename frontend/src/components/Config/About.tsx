@@ -27,7 +27,7 @@ function About() {
           </tr>
           <tr>
             <td><b>Shoutrrr URL</b></td>
-            <td>provides notifications to Discord, Email, Gotify, Telegram and other services. <a href="https://shoutrrr.nickfedor.com/services/overview/" target="_blank">Link to documentation</a></td>
+            <td>provides notifications to Discord, Email, Gotify, Telegram and other services. <a href="https://shoutrrr.nickfedor.com/" target="_blank">Link to documentation</a></td>
           </tr>
           <tr>
             <td><b>Interfaces</b></td>
