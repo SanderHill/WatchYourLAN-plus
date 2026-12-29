@@ -94,22 +94,29 @@ main { padding: 20px 26px 40px; }
 .hosts { list-style: none; margin: 0; padding: 0; }
 .host {
     display: grid;
-    grid-template-columns: minmax(150px, 1.4fr) minmax(150px, 1fr) minmax(165px, 1.1fr) 175px 40px;
+    grid-template-columns: minmax(150px, 2.2fr) minmax(150px, 1fr) minmax(165px, 1.1fr) 40px;
     gap: 4px 16px;
     align-items: center;
     padding: 10px 14px;
     border-radius: 9px;
 }
-.host.editing { grid-template-columns: 20px minmax(150px, 1.4fr) minmax(150px, 1fr) minmax(165px, 1.1fr) 175px 40px; }
+.host.editing { grid-template-columns: 20px minmax(150px, 2.2fr) minmax(150px, 1fr) minmax(165px, 1.1fr) 40px; }
 .host:nth-child(odd) { background: var(--row); }
 .host > div { min-width: 0; }
 .host small { display: block; }
+.host .who { display: flex; gap: 10px; }
+.host .who > div { flex: 1; min-width: 0; }
+.host .when { display: inline-block; }
+.host .when::before { content: "\00b7  "; }
+.dot { flex: none; width: 10px; height: 10px; margin-top: 7px; border: 2px solid var(--muted); border-radius: 50%; }
+.host.editing .dot { margin-top: 14px; }
+.host.online .dot { border-color: var(--accent); background: var(--accent); }
 .host .name { font-size: 16px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .host .name:hover { text-decoration: underline; }
 .host .ip { font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace; text-decoration: none; }
 .host .ip:hover { text-decoration: underline; }
 .host.online .ip { color: var(--accent); }
-.host.offline .name, .host.offline .ip, .host.offline .mono, .host.offline .seen { color: var(--muted); }
+.host.offline .name, .host.offline .ip, .host.offline .mono { color: var(--muted); }
 .empty { padding: 30px 14px; color: var(--muted); }
 
 .badge {
@@ -193,8 +200,8 @@ main { padding: 20px 26px 40px; }
 .box:hover { outline: 2px solid var(--text); }
 
 @media (max-width: 1050px) {
-    .host { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 175px 40px; }
-    .host.editing { grid-template-columns: 20px minmax(0, 1.2fr) minmax(0, 1fr) 175px 40px; }
+    .host { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 40px; }
+    .host.editing { grid-template-columns: 20px minmax(0, 2fr) minmax(0, 1fr) 40px; }
     .hosts:not(.history) .host .hw-mac { display: none; }
     .columns { grid-template-columns: minmax(0, 1fr); }
 }
@@ -209,8 +216,10 @@ main { padding: 20px 26px 40px; }
     .host { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 12px; }
     .host.editing { grid-template-columns: 20px minmax(0, 1fr) auto; }
     .host .address { text-align: right; }
-    .host.editing .seen { grid-column: 2; }
-    .host .known { text-align: right; }
+    .host .who { grid-row: span 2; align-self: start; }
+    .host .when { display: block; }
+    .host .when::before { content: none; }
+    .host .known { grid-column: -2; text-align: right; }
     .history .host { grid-template-columns: minmax(0, 1fr); }
     .btn, .field { min-height: 40px; }
     .filters button { padding: 9px 10px; }
