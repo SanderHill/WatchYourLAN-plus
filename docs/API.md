@@ -6,6 +6,12 @@ Returns all hosts in `json`.
 
 
 ```http
+GET /api/static
+POST /api/static
+```
+Returns or replaces the static IP addresses, see [Static IP addresses](STATIC_IP.md).
+
+```http
 GET /api/history
 ```
 Returns all History. Not recommended, the output can be a lot.
@@ -20,6 +26,11 @@ GET /api/history/:mac?num=20
 ```
 Returns only last 20 lines of history of a device with this `mac`.
 
+
+```http
+GET /api/host/known/:id/:known
+```
+Marks host with this `id` as known (`1`) or unknown (`0`).
 
 ```http
 GET /api/host/:id

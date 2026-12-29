@@ -1,8 +1,9 @@
 import { batch } from "solid-js";
-import { apiGetAllHosts } from "./api";
+import { apiGetAllHosts, apiGetStatic } from "./api";
 import { allHosts, setAllHosts, setBkpHosts, setIfaces } from "./exports";
 import { filterAtStart } from "./filter";
 import { sortAtStart } from "./sort";
+import { setStaticIPs } from "./static";
 
 export function runAtStart() {
   getHosts();
@@ -14,11 +15,12 @@ export function runAtStart() {
 }
 
 export async function getHosts() {
-  const hosts = await apiGetAllHosts();
+  const [hosts, statics] = await Promise.all([apiGetAllHosts(), apiGetStatic()]);
 
   if (hosts !== null) {
     // One update, so pages never see the list before it is sorted and filtered
     batch(() => {
+      setStaticIPs(statics);
       setAllHosts(hosts);
       setBkpHosts(hosts);
 

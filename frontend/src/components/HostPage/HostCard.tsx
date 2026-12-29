@@ -1,6 +1,8 @@
 import { apiDelHost, apiEditHost, apiWOL } from "../../functions/api";
 import { hwName } from "../../functions/mac";
+import { staticOf } from "../../functions/static";
 import PrivateMac from "../PrivateMac";
+import StaticLabel from "../StaticLabel";
 
 import { debounce } from "@solid-primitives/scheduled"; 
 
@@ -51,7 +53,7 @@ function HostCard(_props: any) {
           <tr>
             <td>Name</td>
             <td>
-            <input type="text" class="form-control" value={_props.host.Name}
+            <input type="text" class="form-control" value={_props.host.Name} placeholder={staticOf(_props.host)?.Name}
               onInput={e => handleInput(e.target.value)}></input>
             </td>
           </tr>
@@ -66,7 +68,7 @@ function HostCard(_props: any) {
           <tr>
             <td>IP</td>
             <td>
-              <a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a>
+              <a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a><StaticLabel host={_props.host}></StaticLabel>
             </td>
           </tr>
           <tr>

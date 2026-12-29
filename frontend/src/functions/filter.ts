@@ -1,16 +1,17 @@
 import { createSignal } from "solid-js";
 import { bkpHosts, Host, setAllHosts } from "./exports";
 import { hwName, isPrivateMac } from "./mac";
+import { shownName, staticState } from "./static";
 
 // Independent filters; "" means: show everything.
-export type Filters = { Iface: string; Known: string; Now: string; Mac: string };
+export type Filters = { Iface: string; Known: string; Now: string; Mac: string; Static: string };
 const KEY = "filters";
-const empty: Filters = { Iface: "", Known: "", Now: "", Mac: "" };
+const empty: Filters = { Iface: "", Known: "", Now: "", Mac: "", Static: "" };
 
 function load(): Filters {
   try {
     const f = JSON.parse(localStorage.getItem(KEY) || "{}");
-    return { Iface: f.Iface ?? "", Known: f.Known ?? "", Now: f.Now ?? "", Mac: f.Mac ?? "" };
+    return { Iface: f.Iface ?? "", Known: f.Known ?? "", Now: f.Now ?? "", Mac: f.Mac ?? "", Static: f.Static ?? "" };
   } catch {
     return { ...empty };
   }
@@ -33,9 +34,12 @@ export function applyFilters() {
   if (f.Known !== "") hosts = hosts.filter((h) => String(h.Known) == f.Known);
   if (f.Now !== "") hosts = hosts.filter((h) => String(h.Now) == f.Now);
   if (f.Mac !== "") hosts = hosts.filter((h) => isPrivateMac(h.Mac) == (f.Mac == "private"));
+  if (f.Static === "yes") hosts = hosts.filter((h) => staticState(h) !== "");
+  if (f.Static === "no") hosts = hosts.filter((h) => staticState(h) === "");
+  if (f.Static === "other") hosts = hosts.filter((h) => staticState(h) === "other");
   const s = searchText();
   if (s !== "") hosts = hosts.filter((h) =>
-    [h.Name, h.Iface, h.IP, h.Mac, hwName(h), h.Date].some((v) => v.toLowerCase().includes(s)));
+    [shownName(h), h.Iface, h.IP, h.Mac, hwName(h), h.Date].some((v) => v.toLowerCase().includes(s)));
   setAllHosts(hosts);
 }
 

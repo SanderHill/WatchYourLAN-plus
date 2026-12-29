@@ -2,7 +2,9 @@ import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
 import { apiEditHost } from "../../functions/api";
 import { hwName } from "../../functions/mac";
+import { staticOf } from "../../functions/static";
 import PrivateMac from "../PrivateMac";
+import StaticLabel from "../StaticLabel";
 
 import { debounce } from "@solid-primitives/scheduled"; 
 
@@ -49,14 +51,14 @@ function TableRow(_props: any) {
       <td>
         <Show
           when={editNames()}
-          fallback={name()}
+          fallback={name() || staticOf(_props.host)?.Name}
         >
-          <input type="text" class="form-control" value={name()}
+          <input type="text" class="form-control" value={name()} placeholder={staticOf(_props.host)?.Name}
             onInput={e => handleInput(e.target.value)}></input>
         </Show>
       </td>
       <td>{_props.host.Iface}</td>
-      <td><a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a></td>
+      <td><a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a><StaticLabel host={_props.host}></StaticLabel></td>
       <td>{_props.host.Mac}<PrivateMac mac={_props.host.Mac}></PrivateMac></td>
       <td title={_props.host.Hw}>{hw.length > 12 ? hw.slice(0,12)+".." : hw}</td>
       <td>{_props.host.Date}</td>

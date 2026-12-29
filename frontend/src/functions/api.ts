@@ -7,6 +7,13 @@ export const apiGetAllHosts = async () => {
   return hosts;
 };
 
+export const apiGetStatic = async () => {
+  const url = apiPath+'/api/static';
+  const res = await fetch(url);
+
+  return res.ok ? await res.json() : [];
+};
+
 export const apiGetConfig = async () => {
 
   const url = apiPath+'/api/config';

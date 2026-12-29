@@ -3,6 +3,7 @@ import Filter from "../components/Filter"
 import { allHosts, histUpdOnFilter, Host, setHistUpdOnFilter, setShow, show } from "../functions/exports"
 import MacHistory from "../components/MacHistory"
 import HistShow from "../components/HistShow"
+import { shownName } from "../functions/static"
 
 function History() {
 
@@ -23,7 +24,7 @@ function History() {
 
   return (
     <div class="card border-primary">
-      <div class="card-header d-flex justify-content-between align-items-start">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-start gap-2">
         <Filter></Filter>
         <HistShow name="histShow"></HistShow>
       </div>
@@ -34,7 +35,7 @@ function History() {
             <tr>
               <td class="opacity-50" style="width: 2em;">{index()+1}.</td>
               <td>
-                <a href={"/host/"+host.ID}>{host.Name}</a><br></br>
+                <a href={"/host/"+host.ID}>{shownName(host)}</a><br></br>
                 <a href={"http://"+host.IP}>{host.IP}</a>
               </td>
               <td>

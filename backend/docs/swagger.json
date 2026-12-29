@@ -429,6 +429,73 @@
                 }
             }
         },
+        "/static": {
+            "get": {
+                "description": "Retrieve the static IP assignments received from the router",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "static"
+                ],
+                "summary": "Get static IP assignments",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/static.Entry"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Send a dnsmasq configuration, its dhcp-host=MAC,IP,name lines replace the saved list\nA text without any usable line is refused and keeps the saved list",
+                "consumes": [
+                    "text/plain"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "static"
+                ],
+                "summary": "Replace static IP assignments",
+                "parameters": [
+                    {
+                        "description": "dnsmasq configuration",
+                        "name": "config",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of assignments",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Could not save",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
         "/status/{iface}": {
             "get": {
                 "description": "Retrieve summary statistics of hosts, optionally filtered by interface",
@@ -508,6 +575,20 @@
         }
     },
     "definitions": {
+        "static.Entry": {
+            "type": "object",
+            "properties": {
+                "IP": {
+                    "type": "string"
+                },
+                "Mac": {
+                    "type": "string"
+                },
+                "Name": {
+                    "type": "string"
+                }
+            }
+        },
         "models.Conf": {
             "type": "object",
             "properties": {

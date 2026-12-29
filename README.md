@@ -16,6 +16,7 @@ Lightweight network IP scanner with web GUI. This is a fork of [WatchYourLAN](ht
 ## What is different from the original
 
 - Filters for interface, status, connection and MAC type can be combined. They are remembered between visits and stay active while sorting and searching
+- Static IP addresses from your router are shown, with a warning when a host uses another address ([docs](https://github.com/SanderHill/WatchYourLAN-plus/blob/main/docs/STATIC_IP.md))
 - Select all hosts in the current view and mark them as known or unknown, or delete them
 - Private (random) MAC addresses, as used by phones and tablets, are labelled and can be filtered
 - The History page also works when opened directly or refreshed

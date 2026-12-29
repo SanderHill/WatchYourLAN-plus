@@ -3,6 +3,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased (WatchYourLAN-plus)
 ### Added
+- Static IP addresses from a `dnsmasq` configuration: label, warning and filter
+- API: `/api/static`
 - Select all hosts in the current view and mark them as known, unknown or delete them
 - API: `/api/host/known/{id}/{known}`
 - Label and filter for private (random) MAC addresses

@@ -43,6 +43,14 @@ function Filter() {
           <option value="private">Private</option>
           <option value="regular">Regular</option>
         </select>
+        <span class="input-group-text">Static IP</span>
+        <select class="form-select filter-select" title="Filter by static IP address" value={filters().Static}
+          onChange={(e) => change("Static", e.currentTarget.value)}>
+          <option value="">All</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="other">Other IP</option>
+        </select>
         <button onClick={reset} class="btn btn-outline-primary" title="Show all hosts">Reset</button>
       </div>
     </div>
