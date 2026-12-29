@@ -17,20 +17,20 @@ function Filter() {
     <div class="row">
       <div class="col input-group">
         <span class="input-group-text">Interface</span>
-        <select class="form-select" title="Filter by interface" value={filters().Iface}
+        <select class="form-select filter-select" title="Filter by interface" value={filters().Iface}
           onChange={(e) => change("Iface", e.currentTarget.value)}>
           <option value="">All</option>
           <For each={ifaces()}>{(iface) => <option value={iface}>{iface}</option>}</For>
         </select>
         <span class="input-group-text">Status</span>
-        <select class="form-select" title="Filter by known/unknown" value={filters().Known}
+        <select class="form-select filter-select" title="Filter by known/unknown" value={filters().Known}
           onChange={(e) => change("Known", e.currentTarget.value)}>
           <option value="">All</option>
           <option value="1">Known</option>
           <option value="0">Unknown</option>
         </select>
         <span class="input-group-text">Connection</span>
-        <select class="form-select" title="Filter by online/offline" value={filters().Now}
+        <select class="form-select filter-select" title="Filter by online/offline" value={filters().Now}
           onChange={(e) => change("Now", e.currentTarget.value)}>
           <option value="">All</option>
           <option value="1">Online</option>

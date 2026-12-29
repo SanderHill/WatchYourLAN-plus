@@ -31,3 +31,8 @@
 .my-box-on:hover, .my-box-off:hover {
     background-color: #0000001a;
 }
+
+/* Filter bar: keep the selected option readable */
+.input-group > .form-select.filter-select {
+    min-width: 7.5em;
+}
